@@ -8,7 +8,7 @@
   // Config constants
   var CONFIG = {
     brandName: 'PixelForge',
-    repoName: 'Younglancer',
+    repoName: 'Younglancers',
     email: 'krushuchudasama03@gmail.com',
     founder: 'Krushnrajsinh Chudasama',
     team: ['Krushnrajsinh Chudasama', 'Rishi', 'Yuvi']
@@ -272,7 +272,7 @@
       actionUrl: './demos/jarvis-viewer.html?version=v7'
     },
     pixelforge: {
-      url: 'younglancer.github.io',
+      url: 'younglancers.github.io',
       tagline: 'PixelForge — Tangible Human Craftsmanship',
       desc: 'The website you are experiencing now: woven square grid thread canvas, client-side member portal, interactive scope estimator, and zero-build GitHub Pages deployment.',
       accent: '#6366f1',

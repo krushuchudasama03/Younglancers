@@ -1,10 +1,10 @@
-# PixelForge ✦ (Repository: `Younglancer`)
+# PixelForge ✦ (Repository: `Younglancers`)
 
 > **"Designing ideas. Building real things."**  
 > A trio of young creators building bespoke websites, high-stakes pitch decks, and shipped security software.
 
 Website Brand: **PixelForge**  
-GitHub Repository Name: **`Younglancer`** (Exact case: Capital `Y`, singular `Younglancer`, no space)
+GitHub Repository Name: **`Younglancers`** (Exact case: Capital `Y`, `Younglancers`, no space)
 
 ---
 
@@ -17,7 +17,7 @@ GitHub Repository Name: **`Younglancer`** (Exact case: Capital `Y`, singular `Yo
    - Subtle background woven square thread grid that flexes with harmonic spring physics and glows when interacting with cursor or touch.
 3. **Zero 404 Errors on GitHub Pages**:
    - **Direct Branch Ready**: No GitHub Actions workflows or build steps required.
-   - **Relative Path Architecture**: All assets and demo links use `./`, ensuring that local files, custom domains, and GitHub Pages URLs (`https://<username>.github.io/Younglancer/`) work seamlessly without 404 errors.
+   - **Relative Path Architecture**: All assets and demo links use `./`, ensuring that local files, custom domains, and GitHub Pages URLs (`https://<username>.github.io/Younglancers/`) work seamlessly without 404 errors.
 4. **All Shipped Demos Included**:
    - `demos/sentinel-shield.html`: Live interactive cybersecurity workspace (phishing link detector, offline password strength analyzer, Ask Sentinel assistant, Chrome extension hub).
    - `demos/cyber-shield-deck.html`: Interactive 10-slide master PowerPoint deck demo.
@@ -61,7 +61,7 @@ GitHub Repository Name: **`Younglancer`** (Exact case: Capital `Y`, singular `Yo
 
 ### Step 1: Open Terminal in this folder
 ```bash
-cd "c:\Users\hp\Downloads\Younglancer"
+cd "c:\Users\hp\Downloads\Younglancers"
 ```
 
 ### Step 2: Initialize Git and Commit
@@ -72,15 +72,15 @@ git commit -m "feat: launch PixelForge aesthetic light website with interactive 
 git branch -M main
 ```
 
-### Step 3: Link to your GitHub Repository `Younglancer`
+### Step 3: Link to your GitHub Repository `Younglancers`
 *(Replace `<your-github-username>` with your actual GitHub username)*
 ```bash
-git remote add origin https://github.com/<your-github-username>/Younglancer.git
+git remote add origin https://github.com/<your-github-username>/Younglancers.git
 git push -u origin main --force
 ```
 
 ### Step 4: Enable GitHub Pages (Direct Branch)
-1. Go to your repository on GitHub: `https://github.com/<your-github-username>/Younglancer`
+1. Go to your repository on GitHub: `https://github.com/<your-github-username>/Younglancers`
 2. Click **Settings** (top tab).
 3. In the left sidebar, click **Pages** (under *Code and automation*).
 4. Under **Build and deployment**:
@@ -90,7 +90,7 @@ git push -u origin main --force
    - Click **Save**.
 5. Wait 30 seconds — your website is instantly LIVE at:
    ```
-   https://<your-github-username>.github.io/Younglancer/
+   https://<your-github-username>.github.io/Younglancers/
    ```
    **Zero 404 errors!**
 
@@ -99,7 +99,7 @@ git push -u origin main --force
 ## 📂 Project Structure
 
 ```
-Younglancer/
+Younglancers/
 ├── index.html                  # Main entrance point (relative paths, zero-build required)
 ├── .gitignore                  # Clean repository ignore list
 ├── .nojekyll                   # Instructs GitHub Pages to serve all files verbatim

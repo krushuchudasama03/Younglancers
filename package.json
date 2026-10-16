@@ -1,5 +1,5 @@
 {
-  "name": "younglancer",
+  "name": "younglancers",
   "version": "2.0.0",
   "private": true,
   "description": "PixelForge — Bespoke Websites, Master Pitch Decks & Software",
@@ -9,7 +9,7 @@
   },
   "keywords": [
     "pixelforge",
-    "younglancer",
+    "younglancers",
     "portfolio",
     "presentations",
     "websites",
