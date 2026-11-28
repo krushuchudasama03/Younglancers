@@ -1,21 +1,24 @@
 {
-  "name": "younglancers",
-  "version": "2.0.0",
+  "name": "younglancers-site",
+  "version": "3.0.0",
   "private": true,
-  "description": "PixelForge — Bespoke Websites, Master Pitch Decks & Software",
+  "description": "Younglancers — a trio of young makers shipping websites, software, AI systems and presentation decks",
   "scripts": {
     "start": "npx serve .",
     "dev": "npx serve ."
   },
   "keywords": [
-    "pixelforge",
     "younglancers",
+    "studio",
     "portfolio",
-    "presentations",
-    "websites",
+    "3d",
+    "threejs",
     "sentinel-shield",
-    "jarvis"
+    "focusforge",
+    "civilassist",
+    "jarvis",
+    "presentation-design"
   ],
-  "author": "Krushnrajsinh Chudasama",
+  "author": "Younglancers",
   "license": "MIT"
 }

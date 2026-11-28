@@ -2,1152 +2,764 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PixelForge — Bespoke Websites, Master Pitch Decks & Software</title>
-  <meta name="description" content="PixelForge is a studio of young creators led by Krushnrajsinh Chudasama, Rishi, and Yuvi. We engineer bespoke websites, high-stakes PowerPoint presentations, and shipped security software with live interactive demos." />
-  <meta name="author" content="Krushnrajsinh Chudasama, PixelForge" />
-
-  <!-- Open Graph / Meta -->
-  <meta property="og:title" content="PixelForge — Real Deliverables, Real Demos" />
-  <meta property="og:description" content="Bespoke websites, high-stakes PowerPoint decks, and shipped security tools. Try Sentinel Shield, the Cyber Shield deck, and JARVIS live." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ec" />
+  <title>Younglancers · Websites, Software &amp; Presentation Decks</title>
+  <meta name="description" content="Younglancers is a trio of young makers — Krushnarajsinh Chudasama, Rishi, and Yuvi — building websites, AI and security software, and presentation decks that actually ship. Six live systems, zero templates." />
+  <meta name="author" content="Younglancers" />
+  <meta property="og:title" content="Younglancers · A Trio of Young Makers" />
+  <meta property="og:description" content="Websites, software, and presentation decks built by three people who actually ship. Six live systems, zero templates, one crew." />
   <meta property="og:type" content="website" />
-
-  <!-- Favicon -->
+  <meta property="og:url" content="https://krushuchudasama03.github.io/Younglancers/" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-  <!-- Core Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="./assets/css/style.css" />
   <link rel="stylesheet" href="./assets/css/components.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Background Interactive Square Grid Canvas -->
-  <canvas id="grid-canvas" aria-hidden="true"></canvas>
-  <div class="canvas-backdrop" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-  <!-- Scroll Progress Indicator -->
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Top Announcement Bar -->
-  <div class="top-announcement">
-    <span><span class="status-dot-pulse"></span> <b>PixelForge Studio</b> • Available for Q4 / 2026 Projects</span>
-    <span style="opacity: 0.35;">|</span>
-    <span>India • Worldwide Remote Handover</span>
-  </div>
-
-  <!-- Main Navigation Header -->
-  <header id="main-header">
-    <div class="header-container">
-      <!-- Brand Wordmark -->
-      <a href="#home" class="brand-link" aria-label="PixelForge Home">
-        <div class="brand-icon">✦</div>
-        <div>
-          <div class="brand-title">PixelForge<span style="color: var(--accent-blue);">.</span></div>
-          <div class="brand-tagline">Young Creators Crew</div>
-        </div>
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a href="#top" class="brand" aria-label="Younglancers — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1">
+            <circle cx="20" cy="20" r="18.4" />
+            <path d="M20 4.6v30.8M4.6 20h30.8" opacity=".28" />
+            <text x="20" y="25" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="600" fill="currentColor" stroke="none">YL</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Younglancers</span>
+          <span class="brand-role">Young Creators Crew</span>
+        </span>
       </a>
 
-      <!-- Desktop Navigation Menu -->
-      <nav class="nav-menu" aria-label="Main Navigation">
-        <a href="#work" class="nav-link">Our Work</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#presentations" class="nav-link">Presentations</a>
-        <a href="#web-engineering" class="nav-link">Web Engineering</a>
-        <a href="#estimator" class="nav-link">Scope Estimator</a>
-        <a href="#team" class="nav-link">The Crew</a>
-        <a href="#achievements" class="nav-link">Honors</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#portal" class="nav-link">Member Circle</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#work" class="nav-link" data-spy="work">Work</a>
+        <a href="#conveyor" class="nav-link" data-spy="conveyor">Conveyor</a>
+        <a href="#systems" class="nav-link" data-spy="systems">Services</a>
+        <a href="#about" class="nav-link" data-spy="about">Crew</a>
+        <a href="#heritage" class="nav-link" data-spy="heritage">Heritage</a>
       </nav>
 
-      <!-- Header CTA Action -->
       <div class="header-actions">
-        <a href="#contact" class="btn btn-primary btn-sm">
-          <span>Let's Talk</span>
-          <span>→</span>
+        <button class="btn btn-ghost btn-sm copy-email" data-email="krushuchudasama03@gmail.com" data-cursor="copy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M5 15V5.4A2.4 2.4 0 0 1 7.4 3H17"/></svg>
+          <span>Copy email</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm" data-cursor="say hi">
+          <span>Let's talk</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
       </div>
-
-      <!-- Mobile Hamburger Button -->
-      <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav">
-      <a href="#work"><span>Our Work & Demos</span> <span>→</span></a>
-      <a href="#services"><span>Services Overview</span> <span>→</span></a>
-      <a href="#presentations"><span>Presentation Studio</span> <span>→</span></a>
-      <a href="#web-engineering"><span>Web Engineering</span> <span>→</span></a>
-      <a href="#estimator"><span>Scope & Cost Estimator</span> <span>→</span></a>
-      <a href="#team"><span>The PixelForge Crew</span> <span>→</span></a>
-      <a href="#achievements"><span>Honors & Track Record</span> <span>→</span></a>
-      <a href="#about"><span>About & Philosophy</span> <span>→</span></a>
-      <a href="#portal"><span>Member Circle</span> <span>→</span></a>
-      <a href="#contact" style="color: var(--accent-blue); font-weight: 700;"><span>Contact The Crew</span> <span>⚡</span></a>
     </div>
   </header>
 
-  <!-- Main Website Content -->
-  <main id="home">
-
-    <!-- ============================================================
-         1. HERO SECTION
-         ============================================================ -->
-    <section class="hero-section container">
-      <div class="hero-kicker-wrap">
-        <div class="section-badge">
-          <span class="status-dot-pulse"></span>
-          <span>PIXELFORGE • A TRIO OF YOUNG MAKERS</span>
-          <span style="opacity: 0.35; margin: 0 4px;">•</span>
-          <span style="color: var(--text-secondary);">Real Products & Shipped Code</span>
-        </div>
-      </div>
-
-      <h1 class="hero-headline">
-        Designing ideas.
-        <span class="highlight-gradient" style="display: block;">Building real things.</span>
-      </h1>
-
-      <p class="hero-subtext">
-        PixelForge is a team of young creators led by <strong>Krushnrajsinh Chudasama</strong> (Co-Founder & Chief Website Developer, age 15) alongside <strong>Rishi</strong> and <strong>Yuvi</strong>. We design executive presentations, build modern websites, and ship real security software — like Sentinel Shield, which you can run live right here.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#work" class="btn btn-primary">
-          <span>Explore Shipped Work</span>
-          <span>↓</span>
-        </a>
-        <a href="#contact" class="btn btn-secondary">
-          <span>Direct Contact With The Crew</span>
-          <span>→</span>
-        </a>
-      </div>
-
-      <!-- Quick Proof Metrics Bar -->
-      <div class="hero-stats-row">
-        <div class="hero-stat-item">
-          <b>4</b>
-          <span>Live Interactive Demos Included</span>
-        </div>
-        <div class="hero-stat-item">
-          <b>100%</b>
-          <span>Shipped Source & Master Files</span>
-        </div>
-        <div class="hero-stat-item">
-          <b>Zero</b>
-          <span>AI Templates or Placeholder Fakes</span>
-        </div>
-        <div class="hero-stat-item">
-          <b>12-24h</b>
-          <span>Guaranteed Direct Reply</span>
-        </div>
-      </div>
-
-      <!-- Three Pillars Feature Cards -->
-      <div class="hero-cards-grid">
-        <!-- Card 1: Websites & Software -->
-        <div class="hero-feature-card">
-          <div class="hero-feature-icon icon-blue">💻</div>
-          <div class="hero-feature-meta" style="color: var(--accent-blue);">Discipline 01</div>
-          <h3 class="hero-feature-title">Website & Software Development</h3>
-          <p class="hero-feature-desc">
-            Led by Krushnrajsinh — bespoke React and TypeScript frontends, micro-interactions, responsive architectures, and full production repository handovers.
-          </p>
-        </div>
-
-        <!-- Card 2: Presentation Design -->
-        <div class="hero-feature-card">
-          <div class="hero-feature-icon icon-amber">📊</div>
-          <div class="hero-feature-meta" style="color: var(--accent-amber);">Discipline 02</div>
-          <h3 class="hero-feature-title">PowerPoint Presentation Design</h3>
-          <p class="hero-feature-desc">
-            Crafted by Rishi and Yuvi, with Krushnrajsinh backing the master slide narrative. Investor pitch decks, academic symposiums, and data visualization.
-          </p>
-        </div>
-
-        <!-- Card 3: Track Record & Honors -->
-        <div class="hero-feature-card">
-          <div class="hero-feature-icon icon-emerald">🏆</div>
-          <div class="hero-feature-meta" style="color: var(--accent-emerald);">Distinctions</div>
-          <h3 class="hero-feature-title">Robotics Winner & MUN Delegate</h3>
-          <p class="hero-feature-desc">
-            WSRO Regional Champion (World STEM & Robotics Olympiad), Sahodaya Parliamentary Debate distinction, and high-stakes Model United Nations diplomacy.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         2. WORK & SHIPPED DEMOS SECTION
-         ============================================================ -->
-    <section id="work" class="section-wrapper section-divider container">
-      <div class="section-badge emerald">
-        <span>REAL SHIPPED WORK • LIVE INTERACTIVE DEMOS</span>
-      </div>
-
-      <h2 class="section-title">Built by us. Running for real.</h2>
-      <p class="section-lead">
-        No stock mockups or render fluff. Every single project below is something we actually engineered and shipped — click <strong>"Run Live Demo"</strong> to test the full working software or presentation in your browser right now.
-      </p>
-
-      <!-- Category Filter Pills -->
-      <div class="filter-pills-row">
-        <button class="filter-pill active" data-filter="all">All Shipped Work (4)</button>
-        <button class="filter-pill" data-filter="web">Web & Security Software (3)</button>
-        <button class="filter-pill" data-filter="presentation">PowerPoint Decks (1)</button>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="projects-grid">
-
-        <!-- Project 1: Sentinel Shield -->
-        <div class="project-card" data-category="web">
-          <div>
-            <div class="project-preview-box">
-              <div class="project-preview-top">
-                <span class="project-badge-pill" style="color: var(--accent-emerald); border-color: rgba(5, 150, 105, 0.25);">
-                  🛡️ Live Product UI Demo
-                </span>
-                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">sentinel-shield.app</span>
-              </div>
-              <div>
-                <h3 class="project-card-title">Sentinel Shield • Cyber Safety Platform</h3>
-                <div class="project-tags-line">Cybersecurity • Local Heuristic • Chrome Extension • Single-File App</div>
-              </div>
-            </div>
-
-            <p class="project-card-desc">
-              Our complete cyber-safety workspace: real-time phishing link scanning, local password strength analysis, an on-device "Ask Sentinel" assistant, and an integrated Manifest V3 Chrome extension hub. The demo launches the real shipped code.
-            </p>
-
-            <div class="project-features-list">
-              <span class="project-feature-tag">Website Phishing Scanner</span>
-              <span class="project-feature-tag">Offline Password Analyzer</span>
-              <span class="project-feature-tag">Ask Sentinel AI</span>
-              <span class="project-feature-tag">Chrome Extension Hub</span>
-            </div>
-          </div>
-
-          <div class="project-actions-row">
-            <button class="btn btn-primary btn-sm" data-demo-url="./demos/sentinel-shield.html" data-demo-title="Sentinel Shield — Cybersecurity Workspace" data-demo-mode="modal">
-              <span>Run Live Demo</span>
-              <span>↗</span>
-            </button>
-            <a href="./demos/sentinel-shield.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              <span>Open in New Tab</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 2: Welcome to Cyber Shield Deck -->
-        <div class="project-card" data-category="presentation">
-          <div>
-            <div class="project-preview-box">
-              <div class="project-preview-top">
-                <span class="project-badge-pill" style="color: var(--accent-amber); border-color: rgba(234, 88, 12, 0.25);">
-                  📊 Live Deck Demo (10 Slides)
-                </span>
-                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">Master_Deck.pptx</span>
-              </div>
-              <div>
-                <h3 class="project-card-title">Welcome to Cyber Shield • Master Deck</h3>
-                <div class="project-tags-line">PowerPoint (.PPTX) • Real Master Deck • Threat Modeling • Slide Hierarchy</div>
-              </div>
-            </div>
-
-            <p class="project-card-desc">
-              The real, 10-slide master presentation engineered for our Cyber Shield platform — detailing website trust challenges, layered detection signals, password security, AI guidance, and the modular system architecture.
-            </p>
-
-            <div class="project-features-list">
-              <span class="project-feature-tag">10 Real Interactive Slides</span>
-              <span class="project-feature-tag">Risk Verdict Narrative</span>
-              <span class="project-feature-tag">Dark Cinematic Aesthetic</span>
-              <span class="project-feature-tag">Editable .pptx Source</span>
-            </div>
-          </div>
-
-          <div class="project-actions-row">
-            <button class="btn btn-primary btn-sm" data-demo-url="./demos/cyber-shield-deck.html" data-demo-title="Cyber Shield — 10-Slide Master Deck Demo" data-demo-mode="modal">
-              <span>Play Live Deck</span>
-              <span>↗</span>
-            </button>
-            <a href="./demos/cyber-shield-deck.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              <span>Open in New Tab</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 3: JARVIS v7 -->
-        <div class="project-card" data-category="web">
-          <div>
-            <div class="project-preview-box">
-              <div class="project-preview-top">
-                <span class="project-badge-pill" style="color: var(--accent-blue); border-color: rgba(37, 99, 235, 0.25);">
-                  🖥️ Software Source Demo
-                </span>
-                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">jarvis_v7.py</span>
-              </div>
-              <div>
-                <h3 class="project-card-title">JARVIS v7 • Touchless 3D Visualization</h3>
-                <div class="project-tags-line">OpenGL • MediaPipe • Python • Gesture Control • Chemistry Lab</div>
-              </div>
-            </div>
-
-            <p class="project-card-desc">
-              An AI-powered, hand-gesture-driven scientific visualization platform: real OpenGL 3D rendering, MediaPipe hand & face tracking, holographic HUD, exploded anatomical & molecular views, virtual chemistry lab, and conversational voice brain.
-            </p>
-
-            <div class="project-features-list">
-              <span class="project-feature-tag">Gesture Control + Dwell Select</span>
-              <span class="project-feature-tag">Real 3D OpenGL Core</span>
-              <span class="project-feature-tag">Virtual Chemistry Lab</span>
-              <span class="project-feature-tag">Zero Paid API Costs</span>
-            </div>
-          </div>
-
-          <div class="project-actions-row">
-            <button class="btn btn-primary btn-sm" data-demo-url="./demos/jarvis-viewer.html?version=v7" data-demo-title="JARVIS v7 Source Code & Architecture Viewer" data-demo-mode="modal">
-              <span>Inspect Source</span>
-              <span>↗</span>
-            </button>
-            <a href="./demos/jarvis-viewer.html?version=v7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              <span>Open in New Tab</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 4: JARVIS v8 -->
-        <div class="project-card" data-category="web">
-          <div>
-            <div class="project-preview-box">
-              <div class="project-preview-top">
-                <span class="project-badge-pill" style="color: var(--accent-indigo); border-color: rgba(99, 102, 241, 0.25);">
-                  ⚙️ Software Source Demo
-                </span>
-                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">jarvis_v8.py</span>
-              </div>
-              <div>
-                <h3 class="project-card-title">JARVIS v8 • Continued Evolution</h3>
-                <div class="project-tags-line">Python • Real-Time Rendering • Side-by-Side Version Diff • Shipped Build</div>
-              </div>
-            </div>
-
-            <p class="project-card-desc">
-              The ongoing evolution of the JARVIS visualization platform — featuring optimized rendering loops, refined gesture tracking matrices, and snapshot versioning compared side-by-side with v7 in the interactive viewer.
-            </p>
-
-            <div class="project-features-list">
-              <span class="project-feature-tag">Proven Render Pipeline</span>
-              <span class="project-feature-tag">Version Comparison</span>
-              <span class="project-feature-tag">Full Python Source</span>
-              <span class="project-feature-tag">Keyboard Fallback</span>
-            </div>
-          </div>
-
-          <div class="project-actions-row">
-            <button class="btn btn-primary btn-sm" data-demo-url="./demos/jarvis-viewer.html?version=v8" data-demo-title="JARVIS v8 Source Code & Architecture Viewer" data-demo-mode="modal">
-              <span>Inspect Source</span>
-              <span>↗</span>
-            </button>
-            <a href="./demos/jarvis-viewer.html?version=v8" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              <span>Open in New Tab</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Footnote Guarantee on Demos -->
-      <div style="margin-top: 36px; padding: 18px 24px; border-radius: 12px; background: #ffffff; border: 1px solid var(--border-subtle); font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
-        ⚡ <strong>Offline & GitHub Pages Verified:</strong> Every demo file is embedded directly inside <code style="font-family: var(--font-mono); color: var(--accent-blue); background: var(--bg-subtle); padding: 2px 6px; border-radius: 4px;">./demos/</code> within the <code style="font-family: var(--font-mono);">Younglancers</code> repository. They work with zero external server dependencies, without GitHub Actions workflows, and will never 404.
-      </div>
-    </section>
-
-    <!-- ============================================================
-         3. SERVICES OVERVIEW & PRESENTATIONS
-         ============================================================ -->
-    <section id="services" class="section-wrapper section-divider container">
-      <div class="section-badge amber">
-        <span>PRIMARY SERVICE 01 • PRESENTATION DESIGN</span>
-      </div>
-
-      <h2 class="section-title">Complex information.<br />Structured with ruthless clarity.</h2>
-      <p class="section-lead">
-        Rishi and Yuvi craft the presentation decks, backed by Krushnrajsinh’s structural slide expertise. We transform dense research, business plans, and raw statistics into presentations that command attention.
-      </p>
-
-      <div id="presentations" class="deck-showcase-grid">
-        <!-- Interactive Slide Viewer Showcase -->
-        <div class="deck-viewer-frame" id="deck-frame">
-          <div class="deck-toolbar">
-            <div class="mac-dots">
-              <span class="mac-dot dot-red"></span>
-              <span class="mac-dot dot-yellow"></span>
-              <span class="mac-dot dot-green"></span>
-              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-left: 8px;">
-                Master_Deck_Live_Preview.pptx (16:9 HD)
-              </span>
-            </div>
-            <span id="deck-badge" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--accent-blue);">
-              Editorial Modern
-            </span>
-          </div>
-
-          <div class="deck-slide-content">
-            <div>
-              <div class="deck-kicker" id="deck-kicker">01 / EXECUTIVE INVESTOR PITCH</div>
-              <h3 class="deck-title" id="deck-title">Decentralized Neural Fabric Architecture</h3>
-              <p class="deck-subtitle" id="deck-subtitle">
-                Achieving 2.4x throughput per watt across distributed edge inference clusters.
-              </p>
-            </div>
-
-            <div class="deck-metrics-row" id="deck-metrics">
-              <div class="deck-metric-box">
-                <div class="metric-label">ENERGY EFFICIENCY</div>
-                <div class="metric-val" style="color: var(--accent-blue);">4.8 TFLOPS/W</div>
-              </div>
-              <div class="deck-metric-box">
-                <div class="metric-label">NETWORK LATENCY</div>
-                <div class="metric-val" style="color: var(--accent-blue);">&lt; 0.38 ms</div>
-              </div>
-              <div class="deck-metric-box">
-                <div class="metric-label">CLUSTER PARITY</div>
-                <div class="metric-val" style="color: var(--accent-blue);">99.98%</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="deck-controls">
-            <div class="deck-dots-list">
-              <button class="deck-dot active" aria-label="Slide 1"></button>
-              <button class="deck-dot" aria-label="Slide 2"></button>
-              <button class="deck-dot" aria-label="Slide 3"></button>
-            </div>
-            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">
-              Click dots to preview real slide archetypes
-            </span>
-          </div>
-        </div>
-
-        <!-- Presentation Disciplines & Deliverables -->
-        <div>
-          <div class="service-specs-card">
-            <div class="spec-item-box">
-              <h4>Executive & Investor Pitch Decks</h4>
-              <p>Tailored narratives structured to persuade venture capitalists, institutional partners, and corporate leadership.</p>
-            </div>
-            <div class="spec-item-box">
-              <h4>Academic & Scientific Symposium Slides</h4>
-              <p>Translating dense laboratory research, clinical trial findings, and technical formulas into visually balanced slides.</p>
-            </div>
-            <div class="spec-item-box">
-              <h4>Data Visualization & Custom Metric Systems</h4>
-              <p>Custom comparison tables, timeline graphics, and metric cards that make raw datasets immediately digestible.</p>
-            </div>
-          </div>
-
-          <!-- Included With Every Deck -->
-          <div style="margin-bottom: 28px;">
-            <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
-              Included Deliverables Handover
-            </div>
-            <div style="display: grid; gap: 8px; font-size: 13.5px; color: var(--text-secondary);">
-              <div>✓ Fully editable Microsoft PowerPoint (.pptx) master files</div>
-              <div>✓ Master typography hierarchies & slide master layouts</div>
-              <div>✓ Exported high-resolution PDF presentation decks</div>
-              <div>✓ Light and dark presentation themes upon request</div>
-            </div>
-          </div>
-
-          <a href="#contact" class="btn btn-primary">
-            <span>Commission a Presentation</span>
-            <span>→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         4. WEB & SOFTWARE ENGINEERING
-         ============================================================ -->
-    <section id="web-engineering" class="section-wrapper section-divider container">
-      <div class="section-badge">
-        <span>PRIMARY SERVICE 02 • WEBSITES & SOFTWARE</span>
-      </div>
-
-      <h2 class="section-title">Websites that feel tangible,<br />lightning-fast & unmistakably human.</h2>
-      <p class="section-lead">
-        Led by Krushnrajsinh, our Chief Website Developer. Thoughtful navigation, precision spacing, smooth canvas animations, and production-tested code behind every build.
-      </p>
-
-      <div class="deck-showcase-grid">
-        <!-- Interactive Browser Mockup Showcase -->
-        <div class="browser-mockup-frame">
-          <div class="browser-top-bar">
-            <div class="mac-dots">
-              <span class="mac-dot dot-red"></span>
-              <span class="mac-dot dot-yellow"></span>
-              <span class="mac-dot dot-green"></span>
-            </div>
-            <div class="browser-url-pill" id="web-view-url">
-              https://sentinel-shield.app
-            </div>
-            <div style="font-size: 13px; color: var(--text-muted);">⚡ 60fps</div>
-          </div>
-
-          <div class="browser-screen-inner">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
-              <span style="font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--text-primary);">
-                PixelForge Product Pipeline
-              </span>
-              <span id="web-view-badge" style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-emerald); font-weight: 600;">
-                Shipped Product UI
-              </span>
-            </div>
-
-            <div style="margin: 20px 0;">
-              <h3 id="web-view-tagline" style="font-family: var(--font-display); font-size: clamp(20px, 2.5vw, 26px); color: var(--text-primary); margin-bottom: 10px;">
-                Sentinel Shield — Cybersecurity Workspace
-              </h3>
-              <p id="web-view-desc" style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
-                Our complete live security tool: real-time phishing detection, local password strength analysis, Ask Sentinel assistant, and Manifest V3 Chrome extension hub.
-              </p>
-            </div>
-
-            <div style="display: flex; align-items: center; gap: 12px; margin-top: auto;">
-              <button class="btn btn-primary btn-sm" id="web-view-launch" data-demo-url="./demos/sentinel-shield.html" data-demo-title="Sentinel Shield Demo" data-demo-mode="modal">
-                <span>Test Live In Lightbox</span>
-                <span>↗</span>
-              </button>
-              <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted);">
-                Production Verified
-              </span>
-            </div>
-          </div>
-
-          <!-- Web Concept Switcher Tabs -->
-          <div class="web-tab-buttons-row">
-            <button class="web-tab-btn active" data-site="sentinel">Sentinel Shield</button>
-            <button class="web-tab-btn" data-site="jarvis">JARVIS HUD</button>
-            <button class="web-tab-btn" data-site="pixelforge">PixelForge Site</button>
-          </div>
-        </div>
-
-        <!-- Technical Disciplines & Standards -->
-        <div>
-          <div class="service-specs-card">
-            <div class="spec-item-box">
-              <h4>Modern Bespoke Interfaces</h4>
-              <p>Precision layouts crafted from first principles. High-contrast typography, restrained color harmony, and tactile feedback.</p>
-            </div>
-            <div class="spec-item-box">
-              <h4>Smooth Motion & Woven Thread Physics</h4>
-              <p>Lightweight HTML5 Canvas animations, harmonic spring physics, and micro-interactions that engage without lagging devices.</p>
-            </div>
-            <div class="spec-item-box">
-              <h4>Clean, Maintainable Codebase</h4>
-              <p>Clean HTML5, CSS3, TypeScript/ES6 architecture with zero bloated dependencies — ready for instant direct branch deployment on GitHub Pages.</p>
-            </div>
-          </div>
-
-          <!-- Deliverables Handover -->
-          <div style="margin-bottom: 28px;">
-            <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
-              Engineering Standards Handover
-            </div>
-            <div style="display: grid; gap: 8px; font-size: 13.5px; color: var(--text-secondary);">
-              <div>✓ Complete production GitHub repository handover</div>
-              <div>✓ Cross-browser verified (Chrome, Safari, Firefox, Edge)</div>
-              <div>✓ Responsive from 320px smartphones to 4K ultra-wide monitors</div>
-              <div>✓ Direct branch GitHub Pages ready with zero 404 errors</div>
-            </div>
-          </div>
-
-          <a href="#contact" class="btn btn-primary">
-            <span>Commission a Website</span>
-            <span>→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         5. INTERACTIVE SCOPE & ESTIMATOR WIDGET
-         ============================================================ -->
-    <section id="estimator" class="section-wrapper section-divider container">
-      <div class="section-badge">
-        <span>INTERACTIVE ESTIMATOR • COLLABORATION ROADMAP</span>
-      </div>
-
-      <h2 class="section-title">Calculate your project scope.</h2>
-      <p class="section-lead">
-        Select what you need below to see an instant turnaround estimate and included deliverables. When ready, click to pre-fill your brief in the Contact section.
-      </p>
-
-      <div class="estimator-panel">
-        <h3 style="font-family: var(--font-display); font-size: 20px; color: var(--text-primary); margin-bottom: 6px;">
-          Select Desired Project Components:
-        </h3>
-        <p style="font-size: 13.5px; color: var(--text-muted); font-family: var(--font-mono);">
-          Check all that apply to your requirements
-        </p>
-
-        <div class="estimator-options-grid">
-          <label class="estimator-label">
-            <input type="checkbox" class="estimator-check" data-name="Investor Pitch Deck (.pptx)" data-days="3" data-deliverable="Master 10-15 Slide .PPTX Master" checked />
-            <div>
-              <b style="font-size: 14.5px; color: var(--text-primary); display: block;">Investor / Pitch Deck (.pptx)</b>
-              <span style="font-size: 12.5px; color: var(--text-muted);">10-15 slides, narrative structure, data cards</span>
-            </div>
-          </label>
-
-          <label class="estimator-label">
-            <input type="checkbox" class="estimator-check" data-name="Bespoke Website Development" data-days="5" data-deliverable="Full Responsive Website Codebase" checked />
-            <div>
-              <b style="font-size: 14.5px; color: var(--text-primary); display: block;">Bespoke Website Development</b>
-              <span style="font-size: 12.5px; color: var(--text-muted);">Custom design, mobile responsive, zero-build deploy</span>
-            </div>
-          </label>
-
-          <label class="estimator-label">
-            <input type="checkbox" class="estimator-check" data-name="Academic / Symposium Slides" data-days="3" data-deliverable="Academic Slide Deck & High-Res PDF" />
-            <div>
-              <b style="font-size: 14.5px; color: var(--text-primary); display: block;">Academic / Symposium Deck</b>
-              <span style="font-size: 12.5px; color: var(--text-muted);">Methodology diagrams, findings hierarchy</span>
-            </div>
-          </label>
-
-          <label class="estimator-label">
-            <input type="checkbox" class="estimator-check" data-name="Interactive Canvas / Micro-Interactions" data-days="2" data-deliverable="Interactive Canvas / Physics Background" />
-            <div>
-              <b style="font-size: 14.5px; color: var(--text-primary); display: block;">Interactive Motion & Canvas</b>
-              <span style="font-size: 12.5px; color: var(--text-muted);">Thread grid canvas, spring physics, cursor glow</span>
-            </div>
-          </label>
-        </div>
-
-        <div class="estimator-result-card">
-          <div>
-            <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 4px;">
-              Estimated Turnaround Timeline
-            </div>
-            <div id="est-turnaround" style="font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--accent-blue);">
-              5 - 8 Days Turnaround
-            </div>
-            <div id="est-deliverables" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
-              <div class="deliverable-chip"><span>✓</span> Master 10-15 Slide .PPTX Master</div>
-              <div class="deliverable-chip"><span>✓</span> Full Responsive Website Codebase</div>
-            </div>
-          </div>
-
-          <button class="btn btn-primary" id="est-apply-btn">
-            <span>Apply Scope to Brief ↓</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         6. THE PIXELFORGE CREW
-         ============================================================ -->
-    <section id="team" class="section-wrapper section-divider container">
-      <div class="section-badge">
-        <span>THE PIXELFORGE CREW</span>
-      </div>
-
-      <h2 class="section-title">Small team. Clear roles.</h2>
-      <p class="section-lead">
-        Three young creators with segregated responsibilities — websites, security software, and presentation design. Here is exactly who does what.
-      </p>
-
-      <div class="team-grid">
-
-        <!-- Krushnrajsinh -->
-        <div class="team-card">
-          <div class="team-avatar-box icon-blue">👨‍💻</div>
-          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;">
-            Member 01 • Chief Developer
-          </div>
-          <h3 class="team-member-name">Krushnrajsinh Chudasama</h3>
-          <div class="team-member-role" style="color: var(--accent-blue);">Co-Founder & Chief Website Developer</div>
-          <div class="team-member-headline">Builds the websites — and the decks too.</div>
-          <p class="team-member-bio">
-            Co-founder of PixelForge and chief website developer of the team. Crafted every interface you see here, including Sentinel Shield, the JARVIS HUD viewer, and this website. Also holds deep expertise in crafting high-impact PowerPoint decks — investor narratives, data hierarchies, and clean slide systems.
-          </p>
-          <div class="team-skills-tags">
-            <span class="team-skill-tag">Website Development</span>
-            <span class="team-skill-tag">React & TypeScript</span>
-            <span class="team-skill-tag">Chief Developer</span>
-            <span class="team-skill-tag">PPT Design Expertise</span>
-          </div>
-        </div>
-
-        <!-- Rishi -->
-        <div class="team-card">
-          <div class="team-avatar-box icon-amber">🎨</div>
-          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-amber); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;">
-            Member 02 • Presentation & Code
-          </div>
-          <h3 class="team-member-name">Rishi</h3>
-          <div class="team-member-role" style="color: var(--accent-amber);">Presentation Designer & Emerging Developer</div>
-          <div class="team-member-headline">PPT design first — now learning to code.</div>
-          <p class="team-member-bio">
-            Rishi designs polished, clean presentation decks at PixelForge, from academic symposiums to startup pitches. He is also actively emerging in coding — leveling up on programming skills alongside his visual design craft.
-          </p>
-          <div class="team-skills-tags">
-            <span class="team-skill-tag">PPT Design</span>
-            <span class="team-skill-tag">Emerging in Coding</span>
-            <span class="team-skill-tag">Creative Layouts</span>
-            <span class="team-skill-tag">Visual Pacing</span>
-          </div>
-        </div>
-
-        <!-- Yuvi -->
-        <div class="team-card">
-          <div class="team-avatar-box icon-emerald">📐</div>
-          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-emerald); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;">
-            Member 03 • Slide Architecture
-          </div>
-          <h3 class="team-member-name">Yuvi</h3>
-          <div class="team-member-role" style="color: var(--accent-emerald);">Presentation Designer</div>
-          <div class="team-member-headline">Slides that carry the story.</div>
-          <p class="team-member-bio">
-            Yuvi crafts presentation decks that communicate clearly — disciplined typography, thoughtful pacing, and layouts that keep complex technical and business information effortless to absorb.
-          </p>
-          <div class="team-skills-tags">
-            <span class="team-skill-tag">PPT Design</span>
-            <span class="team-skill-tag">Visual Storytelling</span>
-            <span class="team-skill-tag">Slide Systems</span>
-            <span class="team-skill-tag">Information Design</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div style="margin-top: 32px; padding: 18px 24px; border-radius: 12px; background: #ffffff; border: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--text-secondary);">
-        <span>✦</span>
-        <span>
-          Want a deck crafted by <strong>Rishi</strong> or <strong>Yuvi</strong>, or a website engineered by <strong>Krushnrajsinh</strong>? Head to <a href="#contact" style="color: var(--accent-blue); font-weight: 600; text-decoration: none;">Contact</a> and select your scope.
-        </span>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         7. ACHIEVEMENTS & DISTINCTIONS
-         ============================================================ -->
-    <section id="achievements" class="section-wrapper section-divider container">
-      <div class="section-badge emerald">
-        <span>COMPETITIONS & DISTINCTIONS</span>
-      </div>
-
-      <h2 class="section-title">Honors & Track Record.</h2>
-      <p class="section-lead">
-        Demonstrated excellence in regional robotics engineering, competitive parliamentary debate, and Model United Nations diplomacy at age 15.
-      </p>
-
-      <div class="achievements-grid">
-
-        <!-- WSRO Champion -->
-        <div class="achievement-card">
-          <div>
-            <div class="achievement-header">
-              <span class="project-badge-pill" style="color: var(--accent-blue); border-color: rgba(37, 99, 235, 0.25);">
-                🏆 Regional Champion
-              </span>
-              <span class="achievement-year">2024 - 2025</span>
-            </div>
-            <h3 class="achievement-title">WSRO Regional Winner</h3>
-            <div class="achievement-org">World STEM & Robotics Olympiad</div>
-            <p class="achievement-desc">
-              Secured 1st place in the regional chapter of the World STEM & Robotics Olympiad, engineering innovative hardware prototypes and high-impact technical presentation decks.
-            </p>
-          </div>
-          <div class="achievement-footer">
-            <span style="color: var(--accent-blue); font-weight: 700;">✓</span>
-            <span><b>Demonstrated skill:</b> Advanced technical problem-solving, structural mechanics, and clear scientific communication.</span>
-          </div>
-        </div>
-
-        <!-- Cyber Shield Shipped Product -->
-        <div class="achievement-card">
-          <div>
-            <div class="achievement-header">
-              <span class="project-badge-pill" style="color: var(--accent-emerald); border-color: rgba(5, 150, 105, 0.25);">
-                🛡️ Shipped Working Product
-              </span>
-              <span class="achievement-year">2025 - 2026</span>
-            </div>
-            <h3 class="achievement-title">Sentinel Shield / Cyber Shield Suite</h3>
-            <div class="achievement-org">Self-started Product Build</div>
-            <p class="achievement-desc">
-              Built a complete cyber-safety platform: live phishing-pattern analysis with risk verdict, local password analysis, an AI-styled guidance assistant, and a Chrome extension that flags risky pages while browsing.
-            </p>
-          </div>
-          <div class="achievement-footer">
-            <span style="color: var(--accent-emerald); font-weight: 700;">✓</span>
-            <span><b>Demonstrated skill:</b> End-to-end product architecture — the UI you can test in this site is powered by the shipped code.</span>
-          </div>
-        </div>
-
-        <!-- Model United Nations -->
-        <div class="achievement-card">
-          <div>
-            <div class="achievement-header">
-              <span class="project-badge-pill" style="color: var(--accent-amber); border-color: rgba(234, 88, 12, 0.25);">
-                🏛️ Diplomacy & Public Speaking
-              </span>
-              <span class="achievement-year">2024</span>
-            </div>
-            <h3 class="achievement-title">Model United Nations (MUN) Delegate</h3>
-            <div class="achievement-org">Inter-School & Regional MUN Conferences</div>
-            <p class="achievement-desc">
-              Represented nation-state delegations across intense multilateral committee debates, authoring working papers, crisis directives, and policy resolutions.
-            </p>
-          </div>
-          <div class="achievement-footer">
-            <span style="color: var(--accent-amber); font-weight: 700;">✓</span>
-            <span><b>Demonstrated skill:</b> Honed rhetoric, negotiation tactics, rapid information synthesis, and persuasive storytelling.</span>
-          </div>
-        </div>
-
-        <!-- Sahodaya Inter-School Debate -->
-        <div class="achievement-card">
-          <div>
-            <div class="achievement-header">
-              <span class="project-badge-pill" style="color: var(--accent-indigo); border-color: rgba(99, 102, 241, 0.25);">
-                🎙️ Debate Distinction
-              </span>
-              <span class="achievement-year">2024</span>
-            </div>
-            <h3 class="achievement-title">Sahodaya Inter-School Debate</h3>
-            <div class="achievement-org">Sahodaya School Complex</div>
-            <p class="achievement-desc">
-              Awarded top standing in high-stakes parliamentary and extempore debate rounds on contemporary socio-economic, ethical, and technological governance topics.
-            </p>
-          </div>
-          <div class="achievement-footer">
-            <span style="color: var(--accent-indigo); font-weight: 700;">✓</span>
-            <span><b>Demonstrated skill:</b> Proven ability to dissect multifaceted arguments under strict time constraints.</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============================================================
-         8. ABOUT & WORKING PHILOSOPHY
-         ============================================================ -->
-    <section id="about" class="section-wrapper section-divider container">
-      <div class="section-badge">
-        <span>DISCIPLINE & IDENTITY</span>
-      </div>
-
-      <h2 class="section-title">Who is PixelForge?</h2>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 40px;">
-        <div class="card-surface">
-          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px;">
-            Our Core Statement
-          </div>
-          <p style="font-size: clamp(17px, 2vw, 21px); color: var(--text-primary); line-height: 1.6; font-weight: 500; margin-bottom: 20px;">
-            "PixelForge is a team of young makers led by Krushnrajsinh, our Co-Founder & Chief Website Developer — who also holds real expertise in PPT design. Rishi and Yuvi run presentation design, with Rishi emerging in coding too."
-          </p>
-          <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.65;">
-            "Everything shown on this site is work we actually built — Sentinel Shield / Cyber Shield, the JARVIS visualization system, and the real master decks. We care deeply about the craft and details that make the final result feel complete."
-          </p>
-        </div>
-
-        <div style="display: grid; gap: 16px;">
-          <div class="spec-item-box">
-            <b style="color: var(--accent-blue); font-family: var(--font-mono);">01. Real Work, Real Demos</b>
-            <p style="margin-top: 4px;">Every project on this site is something we actually built. Click "Run Live Demo" and you test the real UI — not a mockup.</p>
-          </div>
-          <div class="spec-item-box">
-            <b style="color: var(--accent-blue); font-family: var(--font-mono);">02. Structure Before Style</b>
-            <p style="margin-top: 4px;">Presentations and websites that succeed are built on logic, hierarchy, and purpose — not decorative clutter.</p>
-          </div>
-          <div class="spec-item-box">
-            <b style="color: var(--accent-blue); font-family: var(--font-mono);">03. Bespoke & Tailored</b>
-            <p style="margin-top: 4px;">No recycled templates. Each deck layout and web component is engineered from first principles for your specific topic.</p>
-          </div>
-          <div class="spec-item-box">
-            <b style="color: var(--accent-blue); font-family: var(--font-mono);">04. Direct Collaboration</b>
-            <p style="margin-top: 4px;">Work directly with the PixelForge crew — swift, focused communication with zero middlemen.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         9. MEMBER CIRCLE (AUTH & PRIVACY)
-         ============================================================ -->
-    <section id="portal" class="section-wrapper section-divider container">
-      <div class="section-badge emerald">
-        <span>PRIVACY-FIRST MEMBER ACCESS</span>
-      </div>
-
-      <h2 class="section-title">Join the PixelForge Circle.</h2>
-      <p class="section-lead">
-        All we ask for is <strong>your name and a password</strong> — nothing else. No phone number, no tracking, no database collecting your private data. It lives only inside your own browser.
-      </p>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 36px; margin-top: 40px; align-items: start;">
-        <!-- Auth Card -->
-        <div class="portal-card">
-          <!-- Logged Out View -->
-          <div id="portal-logged-out">
-            <div class="portal-mode-toggle">
-              <button class="portal-mode-btn active" data-mode="signup">Create Account</button>
-              <button class="portal-mode-btn" data-mode="login">Sign In</button>
-            </div>
-
-            <form id="portal-form">
-              <div class="input-group">
-                <label for="portal-name" class="input-label">1. Your Name</label>
-                <input type="text" id="portal-name" class="text-input" placeholder="e.g. Alex Rivera" required autocomplete="off" />
-              </div>
-
-              <div class="input-group">
-                <label for="portal-pass" class="input-label">2. Your Password</label>
-                <input type="password" id="portal-pass" class="text-input" placeholder="Just name + password — that's it" required autocomplete="new-password" />
-              </div>
-
-              <div id="portal-status" class="portal-status-msg" style="display: none;"></div>
-
-              <button type="submit" class="btn btn-primary" id="portal-submit-btn" style="width: 100%; box-sizing: border-box; justify-content: center; margin-top: 8px;">
-                <span>Create Member Account</span>
-                <span>→</span>
-              </button>
-
-              <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-top: 18px;">
-                🔒 Zero tracking: Passwords are hashed locally with SHA-256 and never leave your device.
-              </div>
-            </form>
-          </div>
-
-          <!-- Logged In View -->
-          <div id="portal-logged-in" style="display: none;">
-            <div class="logged-in-badge-row">
-              <div class="user-avatar-circle" id="portal-user-initial">A</div>
-              <div>
-                <div style="font-size: 19px; font-weight: 700; color: var(--text-primary);" id="portal-user-name">Member</div>
-                <div style="font-size: 12px; font-family: var(--font-mono); color: var(--accent-emerald);">Verified PixelForge Member</div>
-              </div>
-            </div>
-
-            <div style="display: grid; gap: 12px; margin-bottom: 24px;">
-              <div style="padding: 14px 18px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle);">
-                <div style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase;">Member Perks</div>
-                <div style="font-size: 14px; color: var(--text-primary); margin-top: 4px;">Priority reply queue, member pricing on combined website + deck packages, and early access to new demos.</div>
-              </div>
-            </div>
-
-            <button class="btn btn-secondary" id="portal-logout-btn" style="width: 100%; justify-content: center;">
-              <span>Sign Out</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Privacy Guarantees Column -->
-        <div style="display: grid; gap: 16px;">
-          <div class="spec-item-box">
-            <h4>Why just name & password?</h4>
-            <p>We apply the exact philosophy from our security work (Sentinel Shield): minimal data, zero friction, and zero surveillance. Your password never leaves your browser.</p>
-          </div>
-          <div class="spec-item-box">
-            <h4>No phone numbers. Ever.</h4>
-            <p>No OTPs, no marketing texts, and no third-party database tracking your visits. The site is 100% static and GitHub Pages friendly.</p>
-          </div>
-          <div class="spec-item-box">
-            <h4>Direct line to the makers</h4>
-            <p>Members enjoy priority attention when inquiring via the <a href="#contact" style="color: var(--accent-blue); text-decoration: none; font-weight: 600;">Contact section</a> below.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         10. DIRECT CONTACT & COLLABORATION
-         ============================================================ -->
-    <section id="contact" class="section-wrapper section-divider container">
-      <div class="section-badge">
-        <span>START A COLLABORATION</span>
-      </div>
-
-      <h2 class="section-title">Have an idea? Let's build it.</h2>
-      <p class="section-lead">
-        Tell us what you're working on. Whether you need a PowerPoint presentation, a custom website, or both — let's discuss how we can help.
-      </p>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 36px; margin-top: 40px; align-items: start;">
-        <!-- Contact Form Card -->
-        <div class="card-surface">
-          <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
-            1. Select Inquiry Scope
-          </div>
-
-          <div class="inquiry-pills-row">
-            <button class="inquiry-pill active" data-inquiry="PowerPoint Presentation Design">PowerPoint Presentation</button>
-            <button class="inquiry-pill" data-inquiry="Website Design & Development">Website Development</button>
-            <button class="inquiry-pill" data-inquiry="Comprehensive Package (Web + Deck)">Both (Web + Deck)</button>
-            <button class="inquiry-pill" data-inquiry="Custom Creative Collaboration">Custom Collaboration</button>
-          </div>
-
-          <div class="input-group">
-            <label for="custom-note-input" class="input-label">2. Project Brief / Topic (Optional)</label>
-            <textarea id="custom-note-input" class="text-input" rows="4" placeholder="E.g., 12-slide investor pitch deck for clean tech, or personal portfolio with light minimalist aesthetic..." style="resize: vertical;"></textarea>
-          </div>
-
-          <!-- Prominent CONTACT ME Action Button -->
-          <div style="margin: 24px 0 16px;">
-            <button type="button" class="btn btn-primary" id="contact-submit-btn" style="width: 100%; box-sizing: border-box; padding: 16px; font-size: 16px; justify-content: center; box-shadow: var(--shadow-glow);">
-              <span>CONTACT ME</span>
-              <span>⚡</span>
-            </button>
-            <div style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); text-align: center; margin-top: 8px;">
-              ⚡ Instantly opens your email client with krushuchudasama03@gmail.com pre-addressed.
-            </div>
-          </div>
-
-          <!-- Copyable Email Display Box -->
-          <div class="contact-email-box">
-            <div>
-              <div style="font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase;">Direct Email Address</div>
-              <div class="email-address-text">krushuchudasama03@gmail.com</div>
-            </div>
-            <button class="btn btn-secondary btn-sm" id="copy-email-btn">
-              <span id="copy-status-text">Copy Address</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Guarantees Column -->
-        <div style="display: grid; gap: 16px;">
-          <div class="spec-item-box">
-            <h4>Prompt Response Guarantee</h4>
-            <p>Every message is read and answered directly by Krushnrajsinh within 12-24 hours. We can arrange a quick video or text alignment to refine your scope.</p>
-          </div>
-          <div class="spec-item-box">
-            <h4>100% Confidentiality & Data Privacy</h4>
-            <p>Client materials, pitch deck financials, strategy documents, and proprietary project information remain strictly confidential.</p>
-          </div>
-          <div class="spec-item-box">
-            <h4>Complete Handover Ownership</h4>
-            <p>Upon completion, you receive fully editable PowerPoint master files (.pptx), vector assets, and clean production GitHub repositories with unrestricted ownership.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============================================================
-       11. MODAL LIGHTBOX (IN-PAGE LIVE DEMO VIEWER)
-       ============================================================ -->
-  <div class="modal-overlay" id="demo-modal" role="dialog" aria-modal="true" aria-label="Live Demo Preview">
-    <div class="modal-container">
-      <div class="modal-header-bar">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-emerald); font-weight: 700;">● LIVE RUNTIME</span>
-          <span id="demo-modal-title" style="font-weight: 700; font-size: 14.5px; color: var(--text-primary);">Demo Preview</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <a id="demo-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            <span>Open In Full Tab ↗</span>
-          </a>
-          <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo preview">✕</button>
-        </div>
-      </div>
-      <iframe id="demo-modal-iframe" class="modal-iframe" src="about:blank" title="Demo Preview Frame"></iframe>
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-inner">
+      <a href="#work"><span class="m-index">01</span> Selected Work <span class="m-arrow">↗</span></a>
+      <a href="#conveyor"><span class="m-index">02</span> 3D Conveyor <span class="m-arrow">↗</span></a>
+      <a href="#systems"><span class="m-index">03</span> Services <span class="m-arrow">↗</span></a>
+      <a href="#about"><span class="m-index">04</span> The Crew <span class="m-arrow">↗</span></a>
+      <a href="#heritage"><span class="m-index">05</span> Heritage <span class="m-arrow">↗</span></a>
+      <a href="#contact"><span class="m-index">06</span> Contact <span class="m-arrow">↗</span></a>
+    </div>
+    <div class="mobile-nav-foot">
+      <span>India · Worldwide Remote</span>
+      <a href="mailto:krushuchudasama03@gmail.com">krushuchudasama03@gmail.com</a>
     </div>
   </div>
 
-  <!-- ============================================================
-       12. FOOTER
-       ============================================================ -->
-  <footer class="main-footer">
-    <div class="container">
-      <div class="footer-top-row">
-        <!-- Brand Info -->
-        <div style="max-width: 420px;">
-          <div style="display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 10px;">
-            <div class="brand-icon" style="width: 30px; height: 30px; font-size: 14px;">✦</div>
-            <span>PixelForge</span>
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow reveal" data-reveal>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Younglancers · a trio of young makers</span>
+            <span class="eyebrow-sep" aria-hidden="true"></span>
+            <span class="eyebrow-muted">Available for select projects · 2026</span>
           </div>
-          <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-            Young creators building bespoke websites, pitch decks & security tools — crafted by Krushnrajsinh, Rishi, and Yuvi.
+
+          <h1 class="hero-title">
+            <span class="line reveal" data-reveal>Designing ideas.</span>
+            <span class="line line-em reveal" data-reveal style="--delay: .12s"><em>Building real things.</em></span>
+          </h1>
+
+          <p class="hero-sub reveal" data-reveal style="--delay: .2s">
+            <strong>Younglancers</strong> is three young makers —
+            <strong>Krushnarajsinh Chudasama</strong> (Co-Founder &amp; Chief Developer),
+            <strong>Rishi</strong> (Emerging Developer &amp; Presentation Design) and
+            <strong>Yuvi</strong> (Presentation Design) — shipping websites, software and decks
+            from Junagadh to the world.
           </p>
-          <div style="font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);">
-            Direct: <a href="mailto:krushuchudasama03@gmail.com" style="color: var(--accent-blue); text-decoration: none;">krushuchudasama03@gmail.com</a>
+
+          <div class="hero-actions reveal" data-reveal style="--delay: .28s">
+            <a href="#work" class="btn btn-primary btn-lg" data-magnetic data-cursor="work">
+              <span>See the shipped work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
+            </a>
+            <a href="#about" class="btn btn-outline btn-lg" data-magnetic data-cursor="crew">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8.4" r="3.2"/><path d="M3.4 20c0-3.2 2.5-5.4 5.6-5.4s5.6 2.2 5.6 5.4"/><path d="M16.4 5.6a3 3 0 0 1 0 5.7M17.8 14.9c1.7.6 2.8 2.3 2.8 5.1"/></svg>
+              <span>Meet the crew</span>
+            </a>
           </div>
+
+          <dl class="hero-stats reveal" data-reveal style="--delay: .36s">
+            <div><dt>Makers on the crew</dt><dd><span data-count="3">3</span><i>one studio</i></dd></div>
+            <div><dt>Shipped systems</dt><dd><span data-count="6">6</span><i>live &amp; verifiable</i></dd></div>
+            <div><dt>Templates used</dt><dd><span>0</span><i>built from scratch</i></dd></div>
+          </dl>
         </div>
 
-        <!-- Links Columns -->
-        <div style="display: flex; gap: 48px; flex-wrap: wrap;">
-          <div class="footer-nav-col">
-            <h5>Navigation</h5>
-            <ul class="footer-links-list">
-              <li><a href="#work">Our Work</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#presentations">PowerPoint Design</a></li>
-              <li><a href="#web-engineering">Web Engineering</a></li>
-              <li><a href="#estimator">Scope Estimator</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-nav-col">
-            <h5>Live Demos</h5>
-            <ul class="footer-links-list">
-              <li><a href="./demos/sentinel-shield.html" target="_blank" rel="noopener noreferrer">Sentinel Shield (Web UI)</a></li>
-              <li><a href="./demos/cyber-shield-deck.html" target="_blank" rel="noopener noreferrer">Cyber Shield (10-Slide Deck)</a></li>
-              <li><a href="./demos/jarvis-viewer.html?version=v7" target="_blank" rel="noopener noreferrer">JARVIS v7 (Source Viewer)</a></li>
-              <li><a href="./demos/jarvis-viewer.html?version=v8" target="_blank" rel="noopener noreferrer">JARVIS v8 (Source Viewer)</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-nav-col">
-            <h5>Crew & Access</h5>
-            <ul class="footer-links-list">
-              <li><a href="#team">The PixelForge Crew</a></li>
-              <li><a href="#achievements">Honors & Competitions</a></li>
-              <li><a href="#about">About & Manifesto</a></li>
-              <li><a href="#portal">Member Circle</a></li>
-              <li><a href="#contact">Contact The Crew</a></li>
-            </ul>
+        <div class="hero-stage-wrap reveal" data-reveal style="--delay: .2s">
+          <div class="hero-stage" data-parallax-stage aria-label="Preview of shipped products">
+            <div class="stage-orbit" aria-hidden="true">
+              <span class="orbit orbit-1"></span>
+              <span class="orbit orbit-2"></span>
+              <span class="orbit orbit-3"></span>
+            </div>
+            <figure class="stage-card stage-back">
+              <img src="./assets/img/projects/civilassist.png" alt="CivilAssist AI dashboard" loading="lazy" />
+            </figure>
+            <figure class="stage-card stage-mid">
+              <img src="./assets/img/projects/focusforge.png" alt="FocusForge deep-work command center" loading="eager" />
+            </figure>
+            <figure class="stage-card stage-front">
+              <div class="stage-bar"><i></i><i></i><i></i><span>sentinel-shield.app</span></div>
+              <img src="./assets/img/projects/sentinel-shield.png" alt="Sentinel Shield AI cyber defense workspace" loading="eager" />
+            </figure>
+            <div class="stage-chip chip-a"><span class="chip-dot"></span> Shipped source</div>
+            <div class="stage-chip chip-b">Zero templates</div>
           </div>
         </div>
       </div>
 
-      <!-- Copyright & System Attribution -->
-      <div class="footer-bottom-row">
-        <div>
-          © <span id="current-year">2026</span> PixelForge. All rights reserved. Repository: <code style="color: var(--accent-blue);">Younglancers</code>
+      <div class="shell hero-foot">
+        <a href="#work" class="scroll-cue" aria-label="Scroll to selected work">
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+          <span>Scroll to explore</span>
+        </a>
+        <div class="hero-foot-meta">
+          <span>Younglancers · MMXXVI</span>
+          <span aria-hidden="true">✦</span>
+          <span>Junagadh, Sorath</span>
         </div>
-        <div>
-          Handcrafted with HTML5, CSS3 & Elastic Thread Canvas. Zero AI generic templates.
-        </div>
+      </div>
+    </section>
+
+    <!-- ============================== MARQUEE ============================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Website Engineering <i>✦</i></span><span>Presentation Design <i>✦</i></span><span>AI &amp; Security <i>✦</i></span><span>Data Visualisation <i>✦</i></span><span>Shipped Source <i>✦</i></span><span>Built by Three <i>✦</i></span>
+        <span>Website Engineering <i>✦</i></span><span>Presentation Design <i>✦</i></span><span>AI &amp; Security <i>✦</i></span><span>Data Visualisation <i>✦</i></span><span>Shipped Source <i>✦</i></span><span>Built by Three <i>✦</i></span>
       </div>
     </div>
-  </footer>
 
-  <!-- Scripts -->
-  <script src="./assets/js/confetti.js"></script>
-  <script src="./assets/js/grid-threads.js"></script>
-  <script src="./assets/js/app.js"></script>
-  <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    <!-- ============================== WORK INTRO ============================== -->
+    <section class="section work-intro" id="work">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-kicker reveal" data-reveal><span>01</span> The work</div>
+          <h2 class="section-title reveal" data-reveal style="--delay: .06s">
+            Built by three.<br /><em>Running for real.</em>
+          </h2>
+          <div class="section-side reveal" data-reveal style="--delay: .12s">
+            <p>
+              No stock mockups, no placeholder decks. Every platform in this index was engineered
+              and shipped by the crew — from a 3D OpenGL vision engine to a zero-knowledge
+              cyber-defense workspace.
+            </p>
+            <a href="#conveyor" class="text-link" data-cursor="scroll">
+              Ride the 3D conveyor
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 3D CONVEYOR ============================== -->
+    <section class="conveyor" id="conveyor" aria-label="3D project conveyor">
+      <div class="conveyor-sticky">
+        <canvas id="ring-canvas" aria-hidden="true"></canvas>
+        <div class="conveyor-fog" aria-hidden="true"></div>
+
+        <div class="conveyor-ui">
+          <div class="conveyor-head">
+            <div class="section-kicker"><span>02</span> Six builds, start to finish</div>
+            <div class="conveyor-hint"><span class="hint-line" aria-hidden="true"></span> Scroll to rotate</div>
+          </div>
+
+          <div class="conveyor-meta" id="conveyor-meta" aria-live="polite">
+            <div class="meta-index"><span id="meta-num">01</span><span class="meta-slash">/</span><span>06</span></div>
+            <div class="meta-body">
+              <div class="meta-status" id="meta-status">FLAGSHIP CYBER-SAFETY</div>
+              <h3 class="meta-title" id="meta-title">Sentinel Shield AI</h3>
+              <p class="meta-desc" id="meta-desc">A complete cyber-safety workspace with instant phishing-link heuristics, on-device password entropy analysis, and an offline-first security advisor.</p>
+              <ul class="tagrow meta-tags" id="meta-tags"></ul>
+            </div>
+            <a class="btn btn-primary meta-cta" id="meta-cta" href="./demos/sentinel-shield.html">
+              <span id="meta-cta-label">Launch live workspace</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+
+          <div class="conveyor-foot">
+            <div class="conveyor-dots" id="conveyor-dots" role="tablist" aria-label="Projects in conveyor"></div>
+            <div class="conveyor-progress" aria-hidden="true"><span id="conveyor-progress-bar"></span></div>
+            <div class="conveyor-count"><span id="conveyor-percent">00</span>%</div>
+          </div>
+        </div>
+
+        <div class="conveyor-fallback" id="conveyor-fallback" hidden>
+          <img src="./assets/img/projects/sentinel-shield.png" alt="Sentinel Shield AI" />
+          <img src="./assets/img/projects/focusforge.png" alt="FocusForge" />
+          <img src="./assets/img/projects/civilassist.png" alt="CivilAssist AI" />
+          <img src="./assets/img/projects/jarvis-viewer.png" alt="JARVIS viewer" />
+          <img src="./assets/img/projects/younglancers.png" alt="Younglancers" />
+          <img src="./assets/img/projects/cyber-shield-deck.png" alt="Cyber Shield deck" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECT INDEX ============================== -->
+    <section class="section project-index" aria-labelledby="index-title">
+      <div class="shell">
+        <div class="section-head section-head-tight">
+          <div class="section-kicker reveal" data-reveal><span>03</span> The full index</div>
+          <h2 class="section-title reveal" data-reveal style="--delay: .06s" id="index-title">
+            Everything in the <em>conveyor.</em>
+          </h2>
+          <div class="section-side reveal" data-reveal style="--delay: .12s">
+            <p>Filter by discipline, open any build live. The local demos are shipped source running directly from this repository — no server, no install.</p>
+          </div>
+        </div>
+
+        <div class="filter-row reveal" data-reveal>
+          <button class="filter is-active" data-filter="all">All work <span>06</span></button>
+          <button class="filter" data-filter="ai">AI &amp; vision <span>03</span></button>
+          <button class="filter" data-filter="web">Platforms <span>03</span></button>
+          <button class="filter" data-filter="cyber">Security <span>02</span></button>
+          <button class="filter" data-filter="deck">Decks <span>01</span></button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+
+          <article class="pcard" data-cats="ai cyber" data-accent="#10b981" data-reveal>
+            <div class="pcard-media">
+              <img src="./assets/img/projects/sentinel-shield.png" alt="Sentinel Shield AI workspace interface" loading="lazy" />
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <span class="pcard-status">Flagship cyber-safety</span>
+              <button class="pcard-open" data-demo-url="./demos/sentinel-shield.html" data-demo-title="Sentinel Shield AI — Cyber Defense Suite" data-cursor="open">
+                Open live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-top"><span>Cyber defense &amp; local NLP</span><span class="pcard-idx">01</span></div>
+              <h3>Sentinel Shield AI</h3>
+              <p>Instant phishing-link heuristics, on-device knowledge and password entropy calculation, and an offline-first conversational security advisor powered by lightweight in-browser NLP.</p>
+              <ul class="tagrow">
+                <li>Heuristic scanner</li><li>WebCrypto</li><li>Local NLP</li><li>Zero telemetry</li>
+              </ul>
+              <div class="pcard-foot">
+                <span class="pcard-tier">Zero-knowledge crypto</span>
+                <button class="link-arrow" data-demo-url="./demos/sentinel-shield.html" data-demo-title="Sentinel Shield AI — Cyber Defense Suite">Launch workspace <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard" data-cats="web ai" data-accent="#d9b77e" data-reveal>
+            <div class="pcard-media">
+              <img src="./assets/img/projects/focusforge.png" alt="FocusForge deep-work dashboard" loading="lazy" />
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <span class="pcard-status">Live on Vercel</span>
+              <a class="pcard-open" href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor="visit">
+                Open live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-top"><span>Productivity &amp; deep work</span><span class="pcard-idx">02</span></div>
+              <h3>FocusForge</h3>
+              <p>A high-performance deep-work command center engineered for sustained focus, task prioritization, binaural focus audio routing, and distraction mitigation.</p>
+              <ul class="tagrow">
+                <li>Flow state engine</li><li>Binaural audio</li><li>Task prioritization</li><li>Vercel edge</li>
+              </ul>
+              <div class="pcard-foot">
+                <span class="pcard-tier">Flow state engine</span>
+                <a class="link-arrow" href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer">Launch FocusForge <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard" data-cats="ai web" data-accent="#4167b8" data-reveal>
+            <div class="pcard-media">
+              <img src="./assets/img/projects/civilassist.png" alt="CivilAssist AI engineering dashboard" loading="lazy" />
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <span class="pcard-status">Live enterprise platform</span>
+              <a class="pcard-open" href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer" data-cursor="visit">
+                Open live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-top"><span>Infrastructure &amp; engineering</span><span class="pcard-idx">03</span></div>
+              <h3>CivilAssist AI</h3>
+              <p>An enterprise-grade intelligence dashboard for civil engineers and infrastructure architects — compliance verification, structural load formulas, and real-time site analytics.</p>
+              <ul class="tagrow">
+                <li>Structural ML</li><li>Compliance checks</li><li>Real-time analytics</li><li>FastAPI</li>
+              </ul>
+              <div class="pcard-foot">
+                <span class="pcard-tier">Civil engineering AI</span>
+                <a class="link-arrow" href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer">Open dashboard <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard" data-cats="ai cyber" data-accent="#38bdf8" data-reveal>
+            <div class="pcard-media">
+              <img src="./assets/img/projects/jarvis-viewer.png" alt="JARVIS 3D OpenGL architecture viewer" loading="lazy" />
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <span class="pcard-status">OpenGL 3D architecture</span>
+              <button class="pcard-open" data-demo-url="./demos/jarvis-viewer.html?version=v8" data-demo-title="JARVIS v8 — 3D Gesture &amp; Voice Architecture" data-cursor="inspect">
+                Inspect <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-top"><span>3D vision &amp; voice synthesis</span><span class="pcard-idx">04</span></div>
+              <h3>JARVIS v7 / v8</h3>
+              <p>A futuristic autonomous intelligence system: 3D OpenGL particle holograms, low-latency MediaPipe gesture control, and offline voice command synthesis.</p>
+              <ul class="tagrow">
+                <li>MediaPipe</li><li>PyOpenGL</li><li>Python 3</li><li>Voice synthesis</li>
+              </ul>
+              <div class="pcard-foot">
+                <span class="pcard-tier">Gesture &amp; voice</span>
+                <button class="link-arrow" data-demo-url="./demos/jarvis-viewer.html?version=v7" data-demo-title="JARVIS v7 — Source &amp; Architecture Viewer">Inspect source <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard" data-cats="web" data-accent="#bba5ee" data-reveal>
+            <div class="pcard-media">
+              <img src="./assets/img/projects/younglancers.png" alt="Younglancers youth collective platform" loading="lazy" />
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <span class="pcard-status">The crew's own platform</span>
+              <a class="pcard-open" href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer" data-cursor="visit">
+                Visit live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-top"><span>Global youth creator collective</span><span class="pcard-idx">05</span></div>
+              <h3>Younglancers</h3>
+              <p>A curated collective of high-aptitude young developers, designers, and creators delivering production-ready digital products with zero bureaucracy.</p>
+              <ul class="tagrow">
+                <li>Next.js</li><li>TypeScript</li><li>Brand strategy</li><li>Client architecture</li>
+              </ul>
+              <div class="pcard-foot">
+                <span class="pcard-tier">Production youth platform</span>
+                <a class="link-arrow" href="https://krushuchudasama03.github.io/Younglancers/" target="_blank" rel="noopener noreferrer">Visit Younglancers <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard" data-cats="deck cyber" data-accent="#8fd6c1" data-reveal>
+            <div class="pcard-media">
+              <img src="./assets/img/projects/cyber-shield-deck.png" alt="Cyber Shield executive architecture deck" loading="lazy" />
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <span class="pcard-status">10-slide interactive</span>
+              <button class="pcard-open" data-demo-url="./demos/cyber-shield-deck.html" data-demo-title="Cyber Shield — 10-Slide Executive Deck" data-cursor="play">
+                Play deck <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+            <div class="pcard-body">
+              <div class="pcard-top"><span>Executive threat modeling</span><span class="pcard-idx">06</span></div>
+              <h3>Cyber Shield Deck</h3>
+              <p>A full-screen interactive slide deck showcasing the threat modeling, cryptography vectors, and zero-trust engineering principles behind the security suite.</p>
+              <ul class="tagrow">
+                <li>Threat modeling</li><li>Zero-trust</li><li>WebCrypto</li><li>Interactive deck</li>
+              </ul>
+              <div class="pcard-foot">
+                <span class="pcard-tier">Zero-trust architecture</span>
+                <button class="link-arrow" data-demo-url="./demos/cyber-shield-deck.html" data-demo-title="Cyber Shield — 10-Slide Executive Deck">Launch deck <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SYSTEMS ============================== -->
+    <section class="section systems" id="systems">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-kicker reveal" data-reveal><span>04</span> What the crew does</div>
+          <h2 class="section-title reveal" data-reveal style="--delay: .06s">
+            Three disciplines.<br /><em>One crew.</em>
+          </h2>
+          <div class="section-side reveal" data-reveal style="--delay: .12s">
+            <p>Websites, software and presentation decks — built by the same three people you talk to. No account managers, no hand-offs, no templates.</p>
+          </div>
+        </div>
+
+        <div class="system-grid">
+          <article class="system-card reveal" data-reveal data-cursor="01">
+            <div class="system-num">01</div>
+            <div class="system-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11 6 4 16l7 10M21 6l7 10-7 10M18.4 8l-4.8 16"/></svg>
+            </div>
+            <h3>Websites &amp; software</h3>
+            <p>Bespoke frontends, full-stack platforms and production handovers. Led by Krushnarajsinh, our Co-Founder and Chief Developer — React, TypeScript and Python, shipped to real URLs.</p>
+            <ul class="tagrow"><li>React</li><li>TypeScript</li><li>Python</li></ul>
+          </article>
+
+          <article class="system-card reveal" data-reveal style="--delay: .08s" data-cursor="02">
+            <div class="system-num">02</div>
+            <div class="system-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.6" y="5" width="24.8" height="17.4" rx="2.2"/><path d="M3.6 11h24.8M12 27l8-4.6M20 27l-8-4.6"/><path d="M9.4 19.6v-3.8M16 19.6v-6.4M22.6 19.6v-2.6"/></svg>
+            </div>
+            <h3>Presentation design</h3>
+            <p>Investor pitch decks, academic symposium slides and data visualisation. Built by Rishi and Yuvi, with the founder backing the master narrative and slide hierarchy.</p>
+            <ul class="tagrow"><li>.pptx masters</li><li>Data viz</li><li>PDF exports</li></ul>
+          </article>
+
+          <article class="system-card reveal" data-reveal style="--delay: .16s" data-cursor="03">
+            <div class="system-num">03</div>
+            <div class="system-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 3.2 27 8v8.2c0 6.4-4.6 10.5-11 12.6-6.4-2.1-11-6.2-11-12.6V8z"/><path d="m11 16 3.6 3.6L21.4 12"/></svg>
+            </div>
+            <h3>AI, security &amp; vision</h3>
+            <p>Phishing heuristics, on-device NLP, OpenGL visualisation and zero-telemetry architecture — the technical edge behind the crew's flagship builds.</p>
+            <ul class="tagrow"><li>Local inference</li><li>WebCrypto</li><li>Computer vision</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT / PHOTOGRAPHY ============================== -->
+    <section class="section about" id="about">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-kicker reveal" data-reveal><span>05</span> The crew</div>
+          <h2 class="section-title reveal" data-reveal style="--delay: .06s">
+            Three makers.<br /><em>One standard.</em>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-gallery reveal" data-reveal data-parallax-stage>
+            <figure class="photo photo-a" data-depth="1">
+              <img src="./assets/img/krushnaraj-rock.jpg" alt="Krushnarajsinh Chudasama, grounded and composed" loading="lazy" />
+              <figcaption><span>Grounded in clarity</span><em>Resolute &amp; composed</em></figcaption>
+            </figure>
+            <figure class="photo photo-b" data-depth="2">
+              <img src="./assets/img/krushnaraj-car.jpg" alt="Krushnarajsinh Chudasama, forward momentum" loading="lazy" />
+              <figcaption><span>Forward momentum</span><em>Driven by ambition</em></figcaption>
+            </figure>
+            <figure class="photo photo-c" data-depth="3">
+              <img src="./assets/img/krushnaraj-ocean.jpg" alt="Krushnarajsinh Chudasama at the ocean" loading="lazy" />
+              <figcaption><span>Boundless vision</span><em>Limitless horizon</em></figcaption>
+            </figure>
+            <div class="gallery-seal" aria-hidden="true">YL</div>
+          </div>
+
+          <div class="about-copy">
+            <p class="about-lead reveal" data-reveal>
+              <strong>Three makers.</strong> One studio. Zero layers in between.
+            </p>
+            <p class="reveal" data-reveal style="--delay: .06s">
+              <strong>Krushnarajsinh Chudasama</strong>, Co-Founder and Chief Developer, leads the
+              engineering — agentic AI architecture, zero-trust security, computer vision, and the
+              unfashionable discipline of making things that actually run.
+            </p>
+            <p class="reveal" data-reveal style="--delay: .1s">
+              <strong>Rishi</strong> is growing into development while designing and building the
+              crew's presentation decks. <strong>Yuvi</strong> shapes the slide systems behind every
+              deck — narrative, layout and data made legible in the room. Character, clarity and
+              drive are the three things we optimise for.
+            </p>
+
+            <div class="about-signature reveal" data-reveal style="--delay: .14s">
+              <span class="sig">Younglancers</span>
+              <span class="sig-meta">A trio of young makers<br />Junagadh, India</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="crew reveal" data-reveal>
+          <div class="crew-head"><span>The trio</span><span>Every project, all three</span></div>
+          <div class="crew-list">
+            <article class="crew-item">
+              <span class="crew-avatar" aria-hidden="true">KR</span>
+              <div class="crew-info">
+                <b>Krushnarajsinh Chudasama</b>
+                <i>Co-Founder · Chief Developer</i>
+                <p>Builds the websites, AI systems and security software.</p>
+              </div>
+            </article>
+            <article class="crew-item">
+              <span class="crew-avatar" aria-hidden="true">RS</span>
+              <div class="crew-info">
+                <b>Rishi</b>
+                <i>Emerging Developer · Presentation Design</i>
+                <p>Growing into development while designing and building the crew's presentation decks.</p>
+              </div>
+            </article>
+            <article class="crew-item">
+              <span class="crew-avatar" aria-hidden="true">YV</span>
+              <div class="crew-info">
+                <b>Yuvi</b>
+                <i>Presentation Design · Slide Systems</i>
+                <p>Shapes the narrative, layout and data visualisation behind every deck.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HONORS ============================== -->
+    <section class="section honors" id="honors">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-kicker reveal" data-reveal><span>06</span> Track record</div>
+          <h2 class="section-title reveal" data-reveal style="--delay: .06s">
+            Conferred, <em>not claimed.</em>
+          </h2>
+          <div class="section-side reveal" data-reveal style="--delay: .12s">
+            <p>Distinctions earned by our founder in national and international arenas — where the pressure is real and the result is public.</p>
+          </div>
+        </div>
+
+        <div class="honor-grid">
+          <article class="honor-card reveal" data-reveal>
+            <div class="honor-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="9" r="5.6"/><path d="m8.4 14-1.6 7 5.2-2.8L17.2 21l-1.6-7"/></svg></div>
+            <span class="honor-tag">WSRO conferred</span>
+            <h3>Judges' Choice Award</h3>
+            <p>Awarded at the World STEM &amp; Robotics Olympiad for groundbreaking technological originality and poise.</p>
+            <span class="honor-year">2024 — 2025</span>
+          </article>
+
+          <article class="honor-card reveal" data-reveal style="--delay: .06s">
+            <div class="honor-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v1.6A3.4 3.4 0 0 0 8.4 10M16 5h3v1.6A3.4 3.4 0 0 1 15.6 10M12 13v4M8 21h8M10 17h4"/></svg></div>
+            <span class="honor-tag">Championship gold</span>
+            <h3>Sahodaya Inter-School Debate</h3>
+            <p>First place overall debater across multi-region schools, prevailing through rigorous rebuttal rounds.</p>
+            <span class="honor-year">2024</span>
+          </article>
+
+          <article class="honor-card reveal" data-reveal style="--delay: .12s">
+            <div class="honor-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg></div>
+            <span class="honor-tag">Diplomatic distinction</span>
+            <h3>Model United Nations</h3>
+            <p>Recognised as Outstanding Delegate for geopolitical crisis resolution, multilateral caucus persuasion, and policy draftsmanship.</p>
+            <span class="honor-year">2024</span>
+          </article>
+
+          <article class="honor-card reveal" data-reveal style="--delay: .18s">
+            <div class="honor-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="2.6" width="6" height="10.4" rx="3"/><path d="M5.5 10.6a6.5 6.5 0 0 0 13 0M12 17.2V21M8.6 21h6.8"/></svg></div>
+            <span class="honor-tag">Oratory &amp; compèring</span>
+            <h3>Public speaking &amp; anchoring</h3>
+            <p>Seasoned master of ceremonies commanding large auditoriums with gravitas, humour, and intellectual clarity.</p>
+            <span class="honor-year">Ongoing</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HERITAGE ============================== -->
+    <section class="heritage" id="heritage">
+      <div class="heritage-bg" aria-hidden="true"></div>
+      <div class="shell">
+        <div class="heritage-head">
+          <div class="section-kicker section-kicker-dark reveal" data-reveal><span>07</span> The name behind the crew</div>
+          <h2 class="section-title section-title-dark reveal" data-reveal style="--delay: .06s">
+            Raa Chudasama.<br /><em>Kingdom of Sorath.</em>
+          </h2>
+          <div class="section-side section-side-dark reveal" data-reveal style="--delay: .12s">
+            <p>
+              The crew is young; the name is not. Centuries of sovereign rule from the historic
+              capitals of Junagadh and Vanthali — fortresses raised, cultural independence defended,
+              and a standard of conduct the founder still builds by.
+            </p>
+          </div>
+        </div>
+
+        <div class="heritage-grid">
+          <div class="heritage-emblem reveal" data-reveal>
+            <div class="emblem-frame">
+              <img src="./assets/img/raa-chudasama-emblem.jpg" alt="Official royal seal of the Raa Chudasama dynasty" loading="lazy" />
+              <span class="emblem-shine" aria-hidden="true"></span>
+            </div>
+            <div class="emblem-caption">Official seal · Raa Chudasama dynasty</div>
+          </div>
+
+          <div class="heritage-body">
+            <ol class="timeline">
+              <li class="reveal" data-reveal>
+                <span class="t-year">875 CE</span>
+                <div><h3>The dynasty rises</h3><p>The Chudasama line takes Sorath, establishing a rule that would endure for nearly six centuries.</p></div>
+              </li>
+              <li class="reveal" data-reveal style="--delay: .06s">
+                <span class="t-year">X – XIII</span>
+                <div><h3>Kings immortalised in song</h3><p>Ra Navghan, Raa Khengar, and Ra Mandalika III — celebrated monarchs sung in Gujarati bardic literature.</p></div>
+              </li>
+              <li class="reveal" data-reveal style="--delay: .12s">
+                <span class="t-year">Uparkot</span>
+                <div><h3>Fortress of Uparkot</h3><p>Ancient monolithic rock-cut Buddhist caves, impregnable triple-ring ramparts, and the sacred wells of Navghan Kuvo and Adi Kadi Vav.</p></div>
+              </li>
+              <li class="reveal" data-reveal style="--delay: .18s">
+                <span class="t-year">1472 CE</span>
+                <div><h3>A legacy carried forward</h3><p>Composure under high stakes, rooted in timeless ancestral values — the inheritance the crew builds with today.</p></div>
+              </li>
+            </ol>
+
+            <blockquote class="heritage-quote reveal" data-reveal>
+              "The voice is the bridge. The code is the source. The name is the obligation."
+              <cite>— Krushnarajsinh Chudasama</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq">
+      <div class="shell faq-shell">
+        <div class="faq-head">
+          <div class="section-kicker reveal" data-reveal><span>08</span> Questions before collaborating</div>
+          <h2 class="section-title reveal" data-reveal style="--delay: .06s">Answers, <em>straight.</em></h2>
+          <p class="reveal" data-reveal style="--delay: .1s">No discovery call required for the basics. If your question isn't here, the inbox is open.</p>
+          <a href="mailto:krushuchudasama03@gmail.com" class="text-link reveal" data-reveal style="--delay: .14s">Send a direct email <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="accordion reveal" data-reveal>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false"><span class="acc-num">01</span><span class="acc-q">What does Younglancers actually do?</span><span class="acc-icon" aria-hidden="true"></span></button>
+            <div class="acc-panel"><p>We design and ship websites, full-stack software, AI and security tools, and presentation decks. Work ranges from a single landing page to a production platform — React, TypeScript, Python/FastAPI, OpenGL and MediaPipe — deployed on Vercel or GitHub Pages.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false"><span class="acc-num">02</span><span class="acc-q">Who is on the crew, and who does what?</span><span class="acc-icon" aria-hidden="true"></span></button>
+            <div class="acc-panel"><p>Three people. <strong>Krushnarajsinh Chudasama</strong> is Co-Founder and Chief Developer, leading engineering, AI architecture and security. <strong>Rishi</strong> is an emerging developer who also designs and builds presentation decks. <strong>Yuvi</strong> leads presentation design and slide systems. You talk directly to the person doing the work.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false"><span class="acc-num">03</span><span class="acc-q">Can I run the Sentinel Shield and JARVIS demos locally?</span><span class="acc-icon" aria-hidden="true"></span></button>
+            <div class="acc-panel"><p>Yes. Sentinel Shield AI runs entirely in your browser with zero external server dependencies — open it right here from the project card or launch it in its own tab. The JARVIS system includes complete Python source for both v7 and v8 engines inside the built-in code viewer.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false"><span class="acc-num">04</span><span class="acc-q">Do you take on presentation decks on their own?</span><span class="acc-icon" aria-hidden="true"></span></button>
+            <div class="acc-panel"><p>Yes. Investor pitch decks, academic symposium slides and data-heavy reports are a core discipline, built by Rishi and Yuvi. Every deck ships as an editable .pptx master with a high-resolution PDF export and light or dark variants where needed.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false"><span class="acc-num">05</span><span class="acc-q">How do we start a project?</span><span class="acc-icon" aria-hidden="true"></span></button>
+            <div class="acc-panel"><p>Email us with what you're building and roughly when you need it. One of the three replies directly, usually within 12–24 hours. No discovery-call gatekeeping required for a first conversation — just the shape of the problem and the deadline.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="contact" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="shell contact-inner">
+        <div class="section-kicker section-kicker-dark reveal" data-reveal><span>09</span> Start a project</div>
+        <h2 class="contact-title reveal" data-reveal style="--delay: .06s">
+          Let's build something<br /><em>that outlives the brief.</em>
+        </h2>
+        <p class="contact-sub reveal" data-reveal style="--delay: .12s">
+          A website, a product, or a deck that has to land in the room — tell us what you're
+          building. One of the three of us answers personally.
+        </p>
+
+        <div class="contact-actions reveal" data-reveal style="--delay: .18s">
+          <a href="mailto:krushuchudasama03@gmail.com" class="btn btn-gold btn-lg" data-magnetic data-cursor="email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.4 8.4 6.2 8.4-6.2"/></svg>
+            <span>krushuchudasama03@gmail.com</span>
+          </a>
+          <button class="btn btn-dark-outline btn-lg copy-email" data-email="krushuchudasama03@gmail.com" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M5 15V5.4A2.4 2.4 0 0 1 7.4 3H17"/></svg>
+            <span>Copy address</span>
+          </button>
+        </div>
+
+        <div class="contact-links reveal" data-reveal style="--delay: .24s">
+          <a href="https://github.com/krushuchudasama03" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="./demos/cyber-shield-deck.html" target="_blank" rel="noopener noreferrer"><span>Cyber Shield deck</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://focusforge-lake.vercel.app/" target="_blank" rel="noopener noreferrer"><span>FocusForge</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://civilassist-ai.vercel.app/#/dashboard" target="_blank" rel="noopener noreferrer"><span>CivilAssist AI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="shell footer-inner">
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="20" cy="20" r="18.4"/><path d="M20 4.6v30.8M4.6 20h30.8" opacity=".28"/><text x="20" y="25" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" font-weight="600" fill="currentColor" stroke="none">YL</text></svg>
+            </span>
+            <div>
+              <div class="footer-name">Younglancers</div>
+              <div class="footer-role">Websites · Software · Presentation decks</div>
+            </div>
+          </div>
+          <div class="footer-meta">
+            <span>© <span id="year">2026</span> · Sorath, India</span>
+            <span class="footer-dot" aria-hidden="true"></span>
+            <span>Handcrafted by the crew</span>
+            <a href="#top" class="footer-top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Demo lightbox -->
+  <div class="demo-modal" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" aria-hidden="true">
+    <div class="demo-modal-bar">
+      <div class="demo-modal-title-wrap">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span id="demo-modal-title">Live demo</span>
+      </div>
+      <div class="demo-modal-actions">
+        <a id="demo-modal-external" href="#" target="_blank" rel="noopener noreferrer">Open in new tab <span aria-hidden="true">↗</span></a>
+        <button class="demo-modal-close" id="demo-modal-close" aria-label="Close demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="demo-modal-frame">
+      <iframe id="demo-modal-iframe" title="Interactive demo" src="about:blank" loading="lazy" allow="clipboard-write"></iframe>
+      <div class="demo-modal-loader" id="demo-modal-loader"><span></span><p>Loading shipped build…</p></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
+      }
+    }
   </script>
+  <script src="./assets/js/app.js" defer></script>
+  <script type="module" src="./assets/js/conveyor.js"></script>
 </body>
 </html>
