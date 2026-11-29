@@ -1,7 +1,7 @@
 # Younglancers — Young Creators Crew
 
 > **"Designing ideas. Building real things."**
-> A 3D, scroll-driven studio site for Younglancers — three young makers in Junagadh shipping websites, software, AI systems and presentation decks.
+> A 3D, scroll-driven studio site for Younglancers — three young makers in Rajkot shipping websites, software, AI systems and presentation decks.
 
 Static, zero-build, GitHub Pages ready. Live at `https://krushuchudasama03.github.io/Younglancers/`.
 
